@@ -1,0 +1,4 @@
+title: agent-action-ledger
+description: Tamper-evident log of what AI agents did. Hash-chained entries, a verify command and replay. Python, no dependencies.
+theme: jekyll-theme-minimal
+show_downloads: false
