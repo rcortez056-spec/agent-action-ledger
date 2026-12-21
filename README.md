@@ -99,6 +99,7 @@ python -m unittest discover -s tests -t .
 - **Without a secret key, the chain can be rebuilt.** Someone who edits the file can recompute every hash after the edit, and `verify` will pass. A test in this repo does exactly that. The key makes this need the key, and anyone who has the key can still forge entries.
 - **A cut-off end is only caught against a head you saved elsewhere.** If you never saved one, removed final entries are invisible.
 - **It records what you tell it.** It does not watch your agent. An action that is never passed to `append` is not in the ledger.
+- **It does not check what the agent logs.** It proves entries were not changed after they were written. It does not prove the agent logged the right thing, and inputs are not signed at the source.
 - **Timestamps come from the writing machine's clock.** They are not checked for order or accuracy; the order of entries comes from the chain.
 - **One writer at a time.** There is no file locking. Two processes appending at the same instant can write two entries with the same number, and `verify` will then report the ledger as broken.
 - **Whole-file reads.** `verify` and the first `append` read the entire file. Very large ledgers will be slow to open.
